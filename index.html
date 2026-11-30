@@ -119,6 +119,35 @@ header{background:linear-gradient(90deg,#b3202c,#0f3d33 60%,#b3202c)}
 :root[data-season=thanksgiving] .fit{background:repeating-linear-gradient(45deg,#c45d1b 0 8px,#f2b266 8px 16px)}
 @media (prefers-reduced-motion:reduce){:root[data-season] .snow{animation:none}}
 #coins{margin-left:auto}#reset{margin-left:8px;font-size:14px}
+.scstage{height:390px;position:relative;display:grid;place-items:center;background:linear-gradient(#efe9fb,#e6f0ff 55%,#fdeef6);overflow:hidden}
+.scstage:before,.scstage:after{position:absolute;color:#fff;font-size:24px;letter-spacing:40px;text-shadow:0 0 8px #a9c4f5;animation:tw 2.6s ease-in-out infinite}
+.scstage:before{content:'✦ ✧';top:26px;left:30px}.scstage:after{content:'✧ ✦';bottom:30px;right:20px;animation-delay:1.3s}
+.lsx{position:relative;width:270px;height:345px;animation:fl 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 18px #8fb0e555)}
+.head{position:absolute;left:50%;top:30px;width:150px;height:110px;margin-left:-75px;z-index:3}
+.head:before{content:'✦';position:absolute;left:50%;top:34px;margin-left:-14px;z-index:5;font-size:30px;color:#fff;text-shadow:0 0 14px #6f9cff;animation:pu 2.4s ease-in-out infinite}
+.puff{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b5cff0 78%);border:1.5px solid #ffffffcc;box-shadow:0 0 26px #9dbdf2,inset 0 -6px 14px #8fb3ea88}
+.pb{left:14px;top:46px;width:122px;height:56px;border-radius:30px}.p1{left:0;top:30px;width:62px;height:62px}.p2{left:36px;top:0;width:82px;height:82px}.p3{left:88px;top:28px;width:62px;height:62px}
+.orbit{--a:-14deg;position:absolute;left:50%;top:58px;width:240px;height:72px;margin-left:-120px;border:5px solid #ffffffe6;border-radius:50%;transform:rotate(var(--a));box-shadow:0 0 14px #bcd4ff,inset 0 0 8px #bcd4ff;z-index:4;animation:rg 5s ease-in-out infinite}
+.o2{--a:14deg;animation-delay:-2.5s}
+.wing{position:absolute;top:8px;width:130px;height:162px;transform-origin:88% 85%;z-index:1;overflow:visible}
+.wl{left:-34px;animation:fw 3s ease-in-out infinite}
+.wr{left:174px;transform-origin:12% 85%;animation:fwr 3s ease-in-out infinite}
+.neck{position:absolute;left:50%;top:122px;width:44px;height:215px;margin-left:-22px;border-radius:24px 24px 20px 20px;background:linear-gradient(90deg,#fff,#cfe0f6 50%,#f4f8ff);box-shadow:0 0 18px #9dbdf2aa,inset 0 0 0 2px #c4d7f3;z-index:2}
+.emb{position:absolute;left:50%;top:172px;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#9db8e8,#4a6fa8);color:#fff;display:grid;place-items:center;border:3px solid #dfe9f8;font-size:15px;z-index:3}
+.hand{position:absolute;left:50%;top:222px;margin-left:-8px;writing-mode:vertical-rl;font-size:13px;letter-spacing:2px;color:#4a6fa8;font-weight:700;z-index:3}
+@keyframes pu{50%{opacity:.55;transform:scale(.85)}}
+@keyframes rg{50%{transform:rotate(var(--a)) scaleX(1.07)}}
+@keyframes fw{50%{transform:rotate(-9deg)}}
+@keyframes fwr{50%{transform:rotate(9deg)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+.sct{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:30px;line-height:1.15;margin:20px 16px 4px}
+.scp{font-family:Georgia,serif;font-size:24px;margin:0 16px 4px;color:var(--mute)}
+.scbtn{display:block;width:calc(100% - 32px);margin:12px 16px 0;border:0;border-radius:30px;background:#243a5e;color:#fff;font-size:17px;font-weight:700;padding:16px;cursor:pointer}
+.scbtn.done{background:#1f3a5f;animation:pop .4s}
+.scmsg{margin:10px auto 0;width:max-content;background:#243a5e;color:#fff;border-radius:30px;padding:10px 22px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.scmsg.on{opacity:1;transform:none}
+.ship{text-align:center;color:var(--mute);margin:10px 0 4px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.lsx,.wing,.orbit,.head:before,.scstage:before,.scstage:after{animation:none}}
 </style>
 </head>
 <body>
@@ -126,6 +155,7 @@ header{background:linear-gradient(90deg,#b3202c,#0f3d33 60%,#b3202c)}
 <div class="snow"></div><div class="note">CloudTix is a made-up ticket site for a fan game. Cloud Coins are fake money, and nothing here is a real ticket or payment.</div>
 
 <div class="steps" id="steps"></div>
+<div class='page' data-p='0'><div class='scstage'><div class='lsx'><svg class='wing wl' viewBox='0 0 120 150' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='gw1' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#8fb4e6'/></linearGradient></defs><g transform='translate(105 128)'><path transform='rotate(-90)' d='M0,0 C12,-20 12,-52 0,-80 C-12,-52 -12,-20 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-74)' d='M0,0 C12,-23 12,-59 0,-92 C-12,-59 -12,-23 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-58)' d='M0,0 C12,-25 12,-66 0,-102 C-12,-66 -12,-25 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-42)' d='M0,0 C12,-27 12,-70 0,-108 C-12,-70 -12,-27 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-26)' d='M0,0 C12,-27 12,-70 0,-108 C-12,-70 -12,-27 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-10)' d='M0,0 C12,-25 12,-65 0,-100 C-12,-65 -12,-25 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(5)' d='M0,0 C12,-21 12,-55 0,-86 C-12,-55 -12,-21 0,0Z' fill='url(#gw1)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-98)' d='M0,0 C11,-17 11,-45 0,-70 C-11,-45 -11,-17 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-82)' d='M0,0 C11,-20 11,-53 0,-82 C-11,-53 -11,-20 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-66)' d='M0,0 C11,-23 11,-59 0,-92 C-11,-59 -11,-23 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-50)' d='M0,0 C11,-24 11,-63 0,-98 C-11,-63 -11,-24 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-34)' d='M0,0 C11,-24 11,-63 0,-98 C-11,-63 -11,-24 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-18)' d='M0,0 C11,-22 11,-58 0,-90 C-11,-58 -11,-22 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-3)' d='M0,0 C11,-19 11,-49 0,-76 C-11,-49 -11,-19 0,0Z' fill='url(#gw1)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/></g></svg><svg class='wing wr' viewBox='0 0 120 150' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='gw2' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#8fb4e6'/></linearGradient></defs><g transform='translate(15 128) scale(-1 1)'><path transform='rotate(-90)' d='M0,0 C12,-20 12,-52 0,-80 C-12,-52 -12,-20 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-74)' d='M0,0 C12,-23 12,-59 0,-92 C-12,-59 -12,-23 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-58)' d='M0,0 C12,-25 12,-66 0,-102 C-12,-66 -12,-25 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-42)' d='M0,0 C12,-27 12,-70 0,-108 C-12,-70 -12,-27 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-26)' d='M0,0 C12,-27 12,-70 0,-108 C-12,-70 -12,-27 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-10)' d='M0,0 C12,-25 12,-65 0,-100 C-12,-65 -12,-25 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(5)' d='M0,0 C12,-21 12,-55 0,-86 C-12,-55 -12,-21 0,0Z' fill='url(#gw2)' fill-opacity='0.65' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-98)' d='M0,0 C11,-17 11,-45 0,-70 C-11,-45 -11,-17 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-82)' d='M0,0 C11,-20 11,-53 0,-82 C-11,-53 -11,-20 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-66)' d='M0,0 C11,-23 11,-59 0,-92 C-11,-59 -11,-23 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-50)' d='M0,0 C11,-24 11,-63 0,-98 C-11,-63 -11,-24 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-34)' d='M0,0 C11,-24 11,-63 0,-98 C-11,-63 -11,-24 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-18)' d='M0,0 C11,-22 11,-58 0,-90 C-11,-58 -11,-22 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/><path transform='rotate(-3)' d='M0,0 C11,-19 11,-49 0,-76 C-11,-49 -11,-19 0,0Z' fill='url(#gw2)' fill-opacity='1' stroke='#fff' stroke-opacity='.85' stroke-width='1'/></g></svg><div class='head'><div class='puff pb'></div><div class='puff p1'></div><div class='puff p2'></div><div class='puff p3'></div></div><div class='orbit'></div><div class='orbit o2'></div><div class='neck'></div><div class='emb'>✦</div><div class='hand'>✦ cloud2eye</div></div></div><h1 class='sct'>The CLOUD2EYE Light Stick</h1><div class='scp'>20 ☁️</div><button class='scbtn' id='scAdd'>Add to my bag</button><div class='scmsg' id='scMsg'>Added to your bag ♡</div><div class='ship'>Free shipping · Ships in 3–5 days (just pretend!)</div><button class='scbtn' id='scEnter' style='background:var(--red)'>Enter CloudTix →</button></div>
 <div class="page" data-p="1"><h3>Pick your season</h3><div class="seasons" id="seasons"></div><h3>Choose your bias</h3>
 <div class="bias" id="bias"></div>
 
@@ -198,7 +228,14 @@ const quizzes={
  lore:{title:"Cloud2Eye quiz",reward:5,qs:[
   {q:"What is inside the lightstick orb?",o:["A cloud with an eye and a star","A moon","A rose"],a:0},
   {q:"What happens on Dec 31?",o:["Eye lights get picked","Nothing","A bake sale"],a:0},
-  {q:"What is the reward?",o:["Chat with members and join the GC","A pony","A boat"],a:0}]}
+  {q:"What is the reward?",o:["Chat with members and join the GC","A pony","A boat"],a:0}]},
+ coins:{title:"Cloud Coin quiz",reward:5,qs:[
+  {q:"How many girls are in Cloud2Eye?",o:["5","6","7"],a:1},
+  {q:"Daily check-in earns how many Cloud Coins?",o:["5","10","25"],a:0},
+  {q:"Following @cloud2eye earns how many?",o:["10","15","20"],a:2},
+  {q:"Following each member earns how many?",o:["10","20","30"],a:0},
+  {q:"Guess the member singing game earns?",o:["5","15","25"],a:1},
+  {q:"Commenting + liking posts on @Cloud2eye earns?",o:["5","10","25"],a:2}]}
 };
 function runQuiz(id){
  const z=quizzes[id],q=$("quiz");let i=0,pts=0,tally=[0,0,0,0,0,0];q.style.display="block";
@@ -216,6 +253,7 @@ function renderTasks(){
  const T=[
   {k:"bias",t:"Bias quiz",s:"Daily · +10 ☁️",f:()=>runQuiz("bias")},
   {k:"lore",t:"Cloud2Eye quiz",s:"Daily · +5 ☁️ per right answer",f:()=>runQuiz("lore")},
+  {k:"coins",t:"Cloud Coin quiz",s:"Daily · +5 ☁️ per right answer",f:()=>runQuiz("coins")},
   {k:"chat",t:"Fan chat check-in",s:"Daily · +5 ☁️",f:()=>{S.done.chat=today;earn(5,"Thanks for chatting with the fans!")}},
   {k:"live",t:"TikTok live attendance",s:"Upload a pic from the live · +20 ☁️",file:1}];
  $("tasks").innerHTML="";
@@ -257,9 +295,9 @@ $("checkout").onclick=()=>{
  if(tot>S.coins)return toast("Not enough coins","You need "+(tot-S.coins)+" more ☁️. Do some quizzes!","😢");
  S.coins-=tot;order=[];save();renderAll();toast("Order complete!","Just kidding: no real tickets or payment. You have "+S.coins+" ☁️ left. See you Dec 31!","👁️☁️")};
 let pg=1;const NAMES=["Bias","Quizzes","Teasers","Checkout"];
-function go(n){pg=Math.max(1,Math.min(4,n));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",+p.dataset.p===pg));
+function go(n){pg=Math.max(0,Math.min(4,n));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",+p.dataset.p===pg));
  $("steps").innerHTML="";NAMES.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x;b.className=i+1===pg?"on":"";b.onclick=()=>go(i+1);$("steps").appendChild(b)});
- $("back").style.visibility=pg===1?"hidden":"visible";$("next").style.display=pg===4?"none":"block";$("next").textContent="Next page →";window.scrollTo(0,0)}
+ $("back").style.visibility=pg===1?"hidden":"visible";$("next").style.display=pg===4?"none":"block";$("next").textContent="Next page →";document.querySelector(".nav").style.display=pg===0?"none":"flex";syncSc();window.scrollTo(0,0)}
 $("back").onclick=()=>go(pg-1);$("next").onclick=()=>go(pg+1);
 const SEA={christmas:{g:["#ff5a5a","#7be08a","#ffd36b","#8fa8ff","#ffffff"],h:["#ffc2c2","#c2f0c8","#ffe9a8","#b9c6ff","#ffffff"],c:["🎄","⭐","🎁","❄️","🔔"],l:"🎄",n:"Christmas"},
 summer:{g:["#ffb347","#ff7aa8","#4fd8e8","#ffe066","#7be08a"],h:["#ffd9a0","#ffc2dc","#b0f0f6","#fff0a8","#c2f0c8"],c:["☀️","🌴","🌺","🏖️","🍉"],l:"☀️",n:"Summer"},
@@ -268,7 +306,10 @@ function setSeason(k){if(!SEA[k])k="christmas";S.season=k;save();document.docume
  glows.splice(0,5,...d.g);hands.splice(0,5,...d.h);charms.splice(0,5,...d.c);L={g:0,h:0,c:0};look();
  $("seasons").innerHTML="";Object.keys(SEA).forEach(x=>{const b=document.createElement("button");b.className="b"+(x===k?" on":"");b.innerHTML="<span>"+SEA[x].l+"</span><b>"+SEA[x].n+"</b>";b.onclick=()=>setSeason(x);$("seasons").appendChild(b)});renderAll()}
 let rt=0;$("reset").onclick=()=>{const r=$("reset");if(!rt){r.textContent="Tap again to reset";rt=setTimeout(()=>{rt=0;r.textContent="↺ Reset"},3000);return}clearTimeout(rt);rt=0;r.textContent="↺ Reset";try{localStorage.removeItem("c2e")}catch(e){}S={coins:100,done:{},unl:[],bias:null,season:"christmas"};order=[];$("quiz").style.display="none";setSeason("christmas");go(1);toast("All reset!","You have 100 ☁️ again, and your bias, quizzes, teasers and season are back to the start.","↺")};
-look();renderAll();setSeason(S.season||"christmas");go(1);
+look();renderAll();function syncSc(){const a=order.some(o=>o.id==="sc");$("scAdd").textContent=a?"Added ♡":"Add to my bag";$("scAdd").classList.toggle("done",a);$("scMsg").classList.toggle("on",a)}
+$("scAdd").onclick=()=>{if(order.some(o=>o.id==="sc"))order=order.filter(o=>o.id!=="sc");else order.push({id:"sc",label:"Cloud2Eye Light Stick",price:20});renderAll();syncSc()};
+$("scEnter").onclick=()=>go(1);
+setSeason(S.season||"christmas");go(0);
 </script>
 </body>
 </html>
